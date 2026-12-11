@@ -270,9 +270,9 @@ footer {
 .signup .label { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1; letter-spacing: 0.02em; }
 .signup .sub { font-size: 14px; line-height: 1.4; color: var(--dust); }
 /* beehiiv embed.js sets inline sizes; keep the form one row tall and clip its corners */
-/* embed.js sizes the iframe to the form; keep its backdrop dark so nothing white shows */
+/* embed.js sizes the iframe to the form. color-scheme must match the light beehiiv page, or browsers paint a white backdrop behind it */
 .embed-wrap { margin-top: 8px; border-radius: 4px; overflow: hidden; background: #0b0f1a; }
-.beehiiv-embed { display: block; width: 100% !important; max-width: 100% !important; border: 0; border-radius: 4px !important; background: #0b0f1a; color-scheme: dark; height: 48px; }
+.beehiiv-embed { display: block; width: 100% !important; max-width: 100% !important; border: 0; border-radius: 4px !important; background: #0b0f1a; color-scheme: light; height: 48px; }
 .signup-head { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
 /* Phones: everything down to the teaser fits in one screen, no scrolling */
 @media (max-width: 480px) {
@@ -293,8 +293,6 @@ footer {
   .pump .sub, .signup .sub { font-size: 13px; }
   .signup { padding: 9px 16px 12px; }
   .embed-wrap { margin-top: 6px; }
-  /* shrink the beehiiv form on phones; zoom scales the iframe and its layout box together */
-  .beehiiv-embed { zoom: 0.8; max-width: none !important; }
   .teaser-label { display: none; } /* the "Watch with sound" chip on the video already says it */
   footer { padding-top: 8px; gap: 4px; line-height: 1.3; }
   .objects { font-size: 9.5px; letter-spacing: 0.1em; }
@@ -416,20 +414,6 @@ footer {
 
 
 
-<script>
-/* Phones: the form is zoomed to 80%. Give it a pixel width that fills the frame after zoom
-   (percent widths under zoom differ between browsers; pixel widths don't). */
-(function () {
-  var wrap = document.querySelector('.embed-wrap'), f = wrap && wrap.querySelector('.beehiiv-embed');
-  if (!f) return;
-  function fit() {
-    var z = parseFloat(getComputedStyle(f).zoom) || 1;
-    f.style.setProperty('width', (z < 1 ? wrap.clientWidth / z : wrap.clientWidth) + 'px', 'important');
-  }
-  fit(); addEventListener('resize', fit); f.addEventListener('load', fit);
-  new MutationObserver(function () { if (!/px/.test(f.style.width)) fit(); }).observe(f, { attributes: true, attributeFilter: ['style'] });
-})();
-</script>
 <script async src="https://subscribe-forms.beehiiv.com/embed.js"></script>
 </body>
 </html>
