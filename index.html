@@ -291,8 +291,10 @@ footer {
   .pump { padding: 10px 16px 9px; }
   .pump .label, .signup .label { font-size: 23px; }
   .pump .sub, .signup .sub { font-size: 13px; }
-  .signup { padding: 9px 16px 10px; }
+  .signup { padding: 9px 16px 12px; }
   .embed-wrap { margin-top: 6px; }
+  /* shrink the beehiiv form on phones; zoom scales the iframe and its layout box together */
+  .beehiiv-embed { zoom: 0.8; width: 125% !important; max-width: 125% !important; }
   .teaser-label { display: none; } /* the "Watch with sound" chip on the video already says it */
   footer { padding-top: 8px; gap: 4px; line-height: 1.3; }
   .objects { font-size: 9.5px; letter-spacing: 0.1em; }
