@@ -269,11 +269,9 @@ footer {
 .signup { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px 16px; border-radius: 6px; background: var(--night-2); border: 1px solid var(--rule); }
 .signup .label { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1; letter-spacing: 0.02em; }
 .signup .sub { font-size: 14px; line-height: 1.4; color: var(--dust); }
-.beehiiv-embed { display: block; border: 0; }
 /* beehiiv embed.js sets inline sizes; keep the form one row tall and clip its corners */
-/* The beehiiv form renders 70px tall; show its middle 46px inside a bordered frame so it reads as one tidy row */
-.embed-crop { height: 46px; margin-top: 8px; overflow: hidden; border: 1px solid var(--rule); border-radius: 4px; background: #0b0f1a; }
-.beehiiv-embed { height: 70px !important; width: calc(100% + 2px) !important; max-width: none !important; margin: -12px 0 0 -1px !important; border-radius: 0 !important; background: #0b0f1a !important; }
+/* embed.js sizes the iframe to the form; keep its backdrop dark so nothing white shows */
+.beehiiv-embed { display: block; width: 100% !important; max-width: 100% !important; margin-top: 8px; border: 0; border-radius: 4px; background: #0b0f1a; color-scheme: dark; height: 48px; }
 .signup-head { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
 /* Phones: everything down to the teaser fits in one screen, no scrolling */
 @media (max-width: 480px) {
@@ -293,7 +291,7 @@ footer {
   .pump .label, .signup .label { font-size: 23px; }
   .pump .sub, .signup .sub { font-size: 13px; }
   .signup { padding: 9px 16px 10px; }
-  .embed-crop { margin-top: 6px; }
+  .beehiiv-embed { margin-top: 6px; }
   .teaser-label { display: none; } /* the "Watch with sound" chip on the video already says it */
   footer { padding-top: 8px; gap: 4px; line-height: 1.3; }
   .objects { font-size: 9.5px; letter-spacing: 0.1em; }
@@ -360,7 +358,7 @@ footer {
         <span class="label">Stay posted</span>
         <span class="sub">Monthly news</span>
       </div>
-      <div class="embed-crop"><iframe class="beehiiv-embed" src="https://subscribe-forms.beehiiv.com/71c12a44-812d-4705-a35e-7f86361324ee" title="Join the Walkers newsletter" frameborder="0" scrolling="no" loading="lazy"></iframe></div>
+      <iframe class="beehiiv-embed" src="https://subscribe-forms.beehiiv.com/71c12a44-812d-4705-a35e-7f86361324ee" title="Join the Walkers newsletter" frameborder="0" scrolling="no"></iframe>
     </div>
   </nav>
 
